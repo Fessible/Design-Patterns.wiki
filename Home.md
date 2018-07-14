@@ -92,7 +92,7 @@ class Newspaper{
     }
 ```
 如果还要求母亲会读古诗，读英语呢？是不是都要修改母亲类。这样依赖于具体的实现，使得代码难以维护。如果我们将母亲read方法中的参数改成接口呢。
-```
+```stylus
 interface IReader {
     String getContent();
 }
