@@ -79,7 +79,7 @@ class Mother{
 故事书
 ```
 这个例子的意思是，母亲能够阅读故事书。如果此时增加了一个需求，让母亲能够阅读报纸。那么我们是不是要修改Mother类给它添加一个方法？
-```
+```stylus
 
 class Newspaper{
     public String getContent(){
