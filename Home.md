@@ -53,6 +53,88 @@ GOF将模式的概念引入软件工程领域，标志着软件模式的诞生�
 
 我们在代码中传递参数时应尽量使用层次高的抽象层类，即使用接口和抽象类进行类型声明，参数声明，方法返回类型声明，以及数据类型的转换都不要使用具体类来做这件事。
 使用抽象类型，在抽象类中进行扩展。在后续维护时我们只需要根据需求添加相应的具体类即可，而不需要做太大的更改。
+
+``` stylus
+public class Client {
+    public static void main(String[] args) {
+        Mother mother = new Mother();
+        mother.read(new Book());
+    }
+}
+
+class Book{
+    public String getContent(){
+        return "故事书";
+    }
+}
+
+
+class Mother{
+    public void read(Book book){
+        System.out.println(book.getContent());
+    }
+}
+----
+结果
+故事书
+```
+这个例子的意思是，母亲能够阅读故事书。如果此时增加了一个需求，让母亲能够阅读报纸。那么我们是不是要修改Mother类给它添加一个方法？
+```
+
+class Newspaper{
+    public String getContent(){
+        return "报纸";
+    }
+}
+
+ public void read(Newspaper newspaper){
+        System.out.println(newspaper.getContent());
+    }
+```
+如果还要求母亲会读古诗，读英语呢？是不是都要修改母亲类。这样依赖于具体的实现，使得代码难以维护。如果我们将母亲read方法中的参数改成接口呢。
+```
+interface IReader {
+    String getContent();
+}
+
+class Book implements IReader {
+
+    @Override
+    public String getContent() {
+        return "故事书";
+    }
+}
+
+
+class Newspaper implements IReader {
+    @Override
+    public String getContent() {
+        return "报纸";
+    }
+}
+
+
+class Mother {
+    public void read(IReader iReader) {
+        System.out.println(iReader.getContent());
+    }
+}
+
+public class Client {
+    public static void main(String[] args) {
+        Mother mother = new Mother();
+        mother.read(new Book());
+        mother.read(new Newspaper());
+    }
+}
+```
+将母亲的阅读技能抽象出来，需要哪项阅读技能就创建哪项，就不需要重复地去修改Mother中的方法。在使用的时候也只需要指定具体需求时即可。
+所以依赖倒转原则建议我们尽可能的使用抽象类进行参数传递。
+
+### 接口隔离原则
+### 合成复用原则
+### 迪米特法则
+
 #### 小结
 单一原则告诉我们实现类要职责单一，里氏代替原则告诉我们不要破话继承体系，依赖倒转原则告诉我们要面向接口编程，接口隔离原则告诉我们接口设计要精简单一，迪米特法则告诉我们要降低耦合度，开闭原则告诉我们要对扩展开发，对修改封闭。
 
