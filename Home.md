@@ -147,4 +147,14 @@ public class Client {
 #### 小结
 单一原则告诉我们实现类要职责单一，里氏代替原则告诉我们不要破坏继承体系，依赖倒转原则告诉我们要面向接口编程，接口隔离原则告诉我们接口设计要精简单一，迪米特法则告诉我们要降低耦合度，开闭原则告诉我们要对扩展开发，对修改封闭。
 
+#### 创建型模式
+[单例模式][2]
+[构建者模式][3]
+[工厂模式和抽象工厂模式][4]
+[原型模式][5]
+
 [1]: https://blog.csdn.net/zhengzhb/article/details/7278174
+[2]: https://github.com/Fessible/Design-Patterns/wiki/%E5%86%8D%E5%95%83%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F
+[3]: https://github.com/Fessible/Design-Patterns/wiki/%E5%86%8D%E5%95%83%E6%9E%84%E5%BB%BA%E8%80%85%E6%A8%A1%E5%BC%8F
+[4]: https://github.com/Fessible/Design-Patterns/wiki/%E5%86%8D%E5%95%83%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F
+[5]: https://github.com/Fessible/Design-Patterns/wiki/%E5%86%8D%E5%95%83%E5%8E%9F%E5%9E%8B%E6%A8%A1%E5%BC%8F
