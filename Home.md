@@ -149,8 +149,11 @@ public class Client {
 
 #### 创建型模式
 [单例模式][2]
+
 [构建者模式][3]
+
 [工厂模式和抽象工厂模式][4]
+
 [原型模式][5]
 
 [1]: https://blog.csdn.net/zhengzhb/article/details/7278174
